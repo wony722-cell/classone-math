@@ -28,6 +28,8 @@ body{background:#0b1f15;font-family:"Noto Sans KR",sans-serif;color:#fff;min-hei
 .logo{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);width:66%}
 .logo img{width:100%;display:block;image-rendering:auto}
 .url{bottom:.9%;font-size:1.9cqw;color:rgba(255,255,255,.7)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:9;padding:12px}#ov img{max-width:100%;max-height:82vh;display:block}#ov p{color:#fff;font-size:14px;text-align:center}#ov button{font:700 15px "Noto Sans KR";border:0;border-radius:12px;padding:10px 18px;background:#f2c230}
+body.tile{padding:0;background:#000;display:block}body.tile>*:not(#tileimg){display:none!important}#tileimg{display:block;position:absolute;left:0}
 .hint{margin-top:12px;font-size:13px;color:#a3bfae;text-align:center;max-width:560px}
 @media print{
   @page{size:A4;margin:0}
@@ -39,7 +41,7 @@ body{background:#0b1f15;font-family:"Noto Sans KR",sans-serif;color:#fff;min-hei
 </style>
 </head>
 <body>
-<div class="tools"><button type="button" id="pr">A4로 인쇄하기</button><a href="./">게임 바로가기</a></div>
+<div class="tools"><button type="button" id="pr">A4로 인쇄하기</button><button type="button" id="sv">이미지로 저장</button><a href="./">게임 바로가기</a></div>
 <div class="poster">
   <div class="t title">클래스<b>1</b> 수학 챌린지</div>
   <div class="t sub">매일 30문제 스피드 대결 · 1등에게 MVP 별!</div>
@@ -52,6 +54,7 @@ body{background:#0b1f15;font-family:"Noto Sans KR",sans-serif;color:#fff;min-hei
   <div class="logo"><img src="logo.png" alt="1명을 위한, 1등을 위한 클래스1 Mathematics for 1"></div>
   <div class="t url" id="url"></div>
 </div>
+<div id="ov"><img id="ovimg" alt="포스터 이미지"><p>휴대폰: 이미지를 길게 눌러 저장 · PC: 오른쪽 클릭 → 이미지를 다른 이름으로 저장</p><button type="button" id="ovx">닫기</button></div>
 <p class="hint">휴대폰: 포스터를 화면 캡처해서 단톡방에 올리세요 · PC: [A4로 인쇄하기] → 배경 그래픽 켜기</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -60,6 +63,48 @@ const GAME=new URL('./',location.href).href;
 document.getElementById('url').textContent=GAME.replace(/^https?:\/\//,'').replace(/\/$/,'');
 if(window.QRCode)new QRCode(document.getElementById('qr'),{text:GAME,width:600,height:600,colorDark:'#0f2a1d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
 document.getElementById('pr').onclick=()=>window.print();
+const BG="https://d8j0ntlcm91z4.cloudfront.net/user_3LFxQ8r9WGJBynCh2KEuMQnNKd2/hf_20261206_125350_bad300e1-2fbf-493f-8ba1-058c7ef49a03.png";
+async function compose(){
+  const W=1760,H=2336,cq=W/100;
+  const load=(src,co)=>new Promise((ok,no)=>{const i=new Image();if(co)i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
+  try{await document.fonts.load('80px Jua');await document.fonts.load('500 40px "Noto Sans KR"')}catch(e){}
+  const bg=await load(BG+'?c=1',true),logo=await load('logo.png');
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+  x.drawImage(bg,0,0,W,H);
+  x.textBaseline='top';x.font=`${9.2*cq}px Jua`;x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=1.5*cq;x.shadowOffsetY=.5*cq;
+  const a='클래스',b='1',d=' 수학 챌린지',wa=x.measureText(a).width,wb=x.measureText(b).width,wd=x.measureText(d).width,sx=(W-wa-wb-wd)/2,ty=.26*H;
+  x.fillStyle='#fff';x.fillText(a,sx,ty);x.fillStyle='#f2c230';x.fillText(b,sx+wa,ty);x.fillStyle='#fff';x.fillText(d,sx+wa+wb,ty);
+  x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+  x.textAlign='center';x.font=`500 ${3*cq}px "Noto Sans KR"`;x.fillStyle='#f6e7b0';x.fillText('매일 30문제 스피드 대결 · 1등에게 MVP 별!',W/2,.353*H);
+  const cw=.41*W,pad=3.2*cq,qs=cw-2*pad,cap=3.5*cq,ch=pad+qs+1.4*cq+cap*1.1+2.4*cq,cx=(W-cw)/2,cy=.396*H;
+  x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=4*cq;x.shadowOffsetY=1.6*cq;x.fillStyle='#f2c230';rr(cx-.7*cq,cy-.7*cq,cw+1.4*cq,ch+1.4*cq,4.6*cq);x.fill();x.restore();
+  x.fillStyle='#fff';rr(cx,cy,cw,ch,4*cq);x.fill();
+  const tmp=document.createElement('div');new QRCode(tmp,{text:GAME,width:1200,height:1200,colorDark:'#0f2a1d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  x.imageSmoothingEnabled=false;x.drawImage(tmp.querySelector('canvas'),cx+pad,cy+pad,qs,qs);x.imageSmoothingEnabled=true;
+  x.font=`${cap}px Jua`;x.fillStyle='#1d5a3c';x.fillText('카메라로 찍고 바로 도전!',W/2,cy+pad+qs+1.4*cq);
+  const sl=.07*W,sw=(W-2*sl-4*cq)/3,sy=.818*H,sh=16*cq;
+  [['1','이름·과정 등록','내 과정만 참여'],['2','하루 1번 도전','30문제 · 빠를수록 UP'],['3','MVP 별 모으기','월말 문화상품권']].forEach(([n,t,s2],i)=>{
+    const X=sl+i*(sw+2*cq),mx=X+sw/2;let y=sy+1.6*cq;
+    x.fillStyle='rgba(8,30,20,.72)';rr(X,sy,sw,sh,2.4*cq);x.fill();x.lineWidth=.25*cq;x.strokeStyle='rgba(242,194,48,.6)';x.stroke();
+    x.fillStyle='#f2c230';x.beginPath();x.arc(mx,y+2.3*cq,2.3*cq,0,7);x.fill();
+    x.fillStyle='#1d5a3c';x.font=`${3.2*cq}px Jua`;x.textBaseline='middle';x.fillText(n,mx,y+2.4*cq);x.textBaseline='top';
+    y+=5.2*cq;x.fillStyle='#fff';x.font=`${3.5*cq}px Jua`;x.fillText(t,mx,y);y+=3.5*cq*1.2;x.fillStyle='#e3efe7';x.font=`500 ${2.3*cq}px "Noto Sans KR"`;x.fillText(s2,mx,y)});
+  const lw=.66*W,lh=lw*logo.height/logo.width;x.drawImage(logo,(W-lw)/2,H-.032*H-lh,lw,lh);
+  x.font=`500 ${1.9*cq}px "Noto Sans KR"`;x.fillStyle='rgba(255,255,255,.75)';x.textBaseline='bottom';x.fillText(GAME.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-.009*H);
+  return c;
+}
+document.getElementById('sv').onclick=async()=>{
+  const btn=document.getElementById('sv');btn.textContent='만드는 중…';
+  try{const c=await compose();const url=c.toDataURL('image/png');document.getElementById('ovimg').src=url;document.getElementById('ov').style.display='flex';
+    const a=document.createElement('a');a.href=url;a.download='클래스1_QR포스터.png';document.body.appendChild(a);a.click();a.remove();}
+  catch(e){alert('이미지를 만들지 못했어요. 화면 캡처를 이용해 주세요.')}
+  btn.textContent='이미지로 저장';
+};
+document.getElementById('ovx').onclick=()=>{document.getElementById('ov').style.display='none'};
+const tile=new URLSearchParams(location.search).get('tile');
+if(tile!==null){compose().then(c=>{const im=document.createElement('img');im.id='tileimg';im.src=c.toDataURL('image/png');im.style.top=(-992*(+tile||0))+'px';document.body.classList.add('tile');document.body.appendChild(im);document.title='ready'+tile})}
+
 }
 </script>
 </body>
