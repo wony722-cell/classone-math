@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>클래스1 수학 챌린지 QR 포스터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b1f15;font-family:"Noto Sans KR",sans-serif;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.tools a,.tools button{font:700 15px "Noto Sans KR";border:0;border-radius:12px;padding:12px 18px;background:#f2c230;color:#1c1a05;text-decoration:none;cursor:pointer}
+.tools a{background:#1d5a3c;color:#fff}
+.poster{position:relative;width:min(100%,560px);aspect-ratio:880/1168;container-type:inline-size;background:#1d5a3c url("https://d8j0ntlcm91z4.cloudfront.net/user_3LFxQ8r9WGJBynCh2KEuMQnNKd2/hf_20261206_125350_bad300e1-2fbf-493f-8ba1-058c7ef49a03.png") center/cover no-repeat;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.t{position:absolute;left:0;right:0;text-align:center}
+.title{top:26%;font-family:Jua;font-size:9.2cqw;line-height:1;text-shadow:0 .5cqw 1.5cqw rgba(0,0,0,.45)}
+.title b{color:#f2c230;font-weight:400}
+.sub{top:35.3%;font-size:3cqw;font-weight:500;letter-spacing:.02em;color:#f6e7b0}
+.card{position:absolute;left:50%;top:40.5%;width:44%;transform:translateX(-50%);background:#fff;border-radius:4cqw;padding:3.2cqw 3.2cqw 2.4cqw;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.45),0 0 0 .7cqw #f2c230}
+#qr{width:100%;aspect-ratio:1}#qr img,#qr canvas{width:100%!important;height:auto!important;display:block}
+.card p{font-family:Jua;color:#1d5a3c;font-size:4.4cqw;text-align:center;margin-top:1.6cqw;line-height:1.1}
+.steps{position:absolute;left:7%;right:7%;top:81.2%;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.steps div{background:rgba(8,30,20,.72);border:.25cqw solid rgba(242,194,48,.6);border-radius:2.4cqw;padding:1.6cqw 1cqw;text-align:center}
+.steps i{display:inline-grid;place-items:center;width:4.6cqw;height:4.6cqw;border-radius:50%;background:#f2c230;color:#1d5a3c;font:normal 3.2cqw Jua;margin-bottom:.6cqw}
+.steps b{display:block;font-family:Jua;font-weight:400;font-size:3.5cqw;line-height:1.15}
+.steps span{display:block;font-size:2.3cqw;color:#e3efe7;margin-top:.3cqw}
+.logo{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);width:66%}
+.logo img{width:100%;display:block;image-rendering:auto}
+.url{bottom:.9%;font-size:1.9cqw;color:rgba(255,255,255,.7)}
+.hint{margin-top:12px;font-size:13px;color:#a3bfae;text-align:center;max-width:560px}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;padding:0}
+  .tools,.hint{display:none}
+  .poster{width:210mm;height:297mm;aspect-ratio:auto;box-shadow:none;background-size:cover;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="tools"><button type="button" id="pr">A4로 인쇄하기</button><a href="./">게임 바로가기</a></div>
+<div class="poster">
+  <div class="t title">클래스<b>1</b> 수학 챌린지</div>
+  <div class="t sub">매일 30문제 스피드 대결 · 1등에게 MVP 별!</div>
+  <div class="card"><div id="qr"></div><p>카메라로 찍고 바로 도전!</p></div>
+  <div class="steps">
+    <div><i>1</i><b>이름·과정 등록</b><span>내 과정만 참여</span></div>
+    <div><i>2</i><b>하루 1번 도전</b><span>30문제 · 빠를수록 UP</span></div>
+    <div><i>3</i><b>MVP 별 모으기</b><span>월말 문화상품권</span></div>
+  </div>
+  <div class="logo"><img src="logo.png" alt="1명을 위한, 1등을 위한 클래스1 Mathematics for 1"></div>
+  <div class="t url" id="url"></div>
+</div>
+<p class="hint">휴대폰: 포스터를 화면 캡처해서 단톡방에 올리세요 · PC: [A4로 인쇄하기] → 배경 그래픽 켜기</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const GAME=new URL('./',location.href).href;
+document.getElementById('url').textContent=GAME.replace(/^https?:\/\//,'').replace(/\/$/,'');
+if(window.QRCode)new QRCode(document.getElementById('qr'),{text:GAME,width:600,height:600,colorDark:'#0f2a1d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+document.getElementById('pr').onclick=()=>window.print();
+}
+</script>
+</body>
+</html>
